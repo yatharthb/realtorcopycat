@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,31 +7,47 @@
 :root {
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Playfair Display', serif;
+  --font-elegant: 'Cormorant Garamond', serif;
 
-  /* Clean Modern Minimal Palette */
-  --background: 0 0% 100%;
-  --foreground: 220 10% 10%;
-  
-  --primary: 220 10% 10%;
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 210 20% 98%;
-  --secondary-foreground: 220 10% 10%;
-  
-  --muted: 210 20% 96%;
-  --muted-foreground: 220 10% 45%;
-  
-  --accent: 210 20% 98%;
-  --accent-foreground: 220 10% 10%;
-  
+  /* Luxury Real Estate Palette */
+  --background: 40 33% 99%;
+  --foreground: 222 47% 11%;
+
+  --primary: 222 47% 11%;
+  --primary-foreground: 40 33% 99%;
+
+  --secondary: 40 20% 96%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 40 10% 93%;
+  --muted-foreground: 222 10% 45%;
+
+  --accent: 38 55% 58%;
+  --accent-foreground: 222 47% 11%;
+
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 220 10% 90%;
-  --input: 220 10% 90%;
-  --ring: 220 10% 10%;
-  
+  --border: 40 15% 88%;
+  --input: 40 15% 88%;
+  --ring: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
   --radius: 0.5rem;
+
+  /* Custom colors */
+  --gold: 38 55% 58%;
+  --gold-light: 38 55% 75%;
+  --gold-dark: 38 55% 42%;
+  --navy: 222 47% 11%;
+  --navy-light: 222 30% 25%;
+  --cream: 40 33% 97%;
+  --warm-white: 40 33% 99%;
 }
 
 @layer base {
@@ -39,13 +55,17 @@
     @apply bg-background text-foreground antialiased font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-primary;
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  h4, h5, h6 {
+    @apply font-sans tracking-tight font-semibold;
   }
 }
 
-/* Custom minimal scrollbar */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -70,4 +90,129 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, hsl(38 55% 58%), hsl(38 55% 72%), hsl(38 55% 50%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Luxury overlay for hero images */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.7) 0%,
+    rgba(15, 23, 42, 0.5) 40%,
+    rgba(15, 23, 42, 0.7) 100%
+  );
+}
+
+/* Property card image hover effect */
+.property-image-hover {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .property-image-hover {
+  transform: scale(1.05);
+}
+
+/* Gold underline decoration */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, hsl(38 55% 58%), transparent);
+}
+
+/* Elegant divider */
+.elegant-divider {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(38 55% 58%), transparent);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Form focus styles */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(38 55% 58% / 0.3);
+}
+
+/* Step indicator for multi-step form */
+.step-active {
+  background: linear-gradient(135deg, hsl(222 47% 11%), hsl(222 30% 25%));
+  color: white;
+}
+
+.step-completed {
+  background: hsl(38 55% 58%);
+  color: white;
+}
+
+/* OTP input styling */
+.otp-input-group input {
+  @apply border-border text-center text-xl font-semibold;
+  caret-color: hsl(38 55% 58%);
+}
+
+/* Subtle parallax feel */
+.parallax-slow {
+  will-change: transform;
 }
